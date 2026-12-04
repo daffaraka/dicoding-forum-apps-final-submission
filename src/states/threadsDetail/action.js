@@ -119,7 +119,7 @@ function asyncToggleUpVoteThreadDetail() {
 
     // Cek kalau dah login apa belom
     if (!authUser) {
-      alert('Silahkan login terlebih dulu biar bisa vote');
+      toast.error('Silakan login terlebih dahulu untuk memberikan vote.');
       return;
     }
 
@@ -162,7 +162,7 @@ function asyncToggleDownVoteThreadDetail() {
 
     // Cek kalau dah login apa belom
     if (!authUser) {
-      alert('Silahkan login terlebih dulu biar bisa vote');
+      toast.error('Silakan login terlebih dahulu untuk memberikan vote.');
       return;
     }
 
@@ -203,7 +203,8 @@ function asyncToggleUpVoteComment(commentId) {
     const { authUser, threadDetail } = getState();
 
     if (!authUser) {
-      alert('Login dulu woe'); return;
+      toast.error('Silakan login terlebih dahulu untuk memberikan vote.');
+      return;
     }
 
     if (!threadDetail) return;
@@ -249,7 +250,8 @@ function asyncToggleDownVoteComment(commentId) {
     const { authUser, threadDetail } = getState();
 
     if (!authUser) {
-      alert('Login dulu woe'); return;
+      toast.error('Silakan login terlebih dahulu untuk memberikan vote.');
+      return;
     }
 
     if (!threadDetail) return;

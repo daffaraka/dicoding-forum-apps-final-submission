@@ -70,7 +70,7 @@ function asyncAddThread({ title, body, category = '' }) {
     dispatch(showLoading());
 
     try {
-      const thread = api.createThread({ title, body, category });
+      const thread = await api.createThread({ title, body, category });
       dispatch(addThreadActionCreator(thread));
     } catch (error) {
       toast.error(error.message);
@@ -85,7 +85,7 @@ function asyncToggleUpVoteThread(threadId) {
   return async (dispatch, getState) => {
     const { authUser, threads } = getState();
     if (!authUser) {
-      alert('Silakan login terlebih dahulu untuk memberikan vote.');
+      toast('Silakan login terlebih dahulu untuk memberikan vote.');
       return;
     }
 
@@ -132,7 +132,7 @@ function asyncToggleDownVoteThread(threadId) {
   return async (dispatch, getState) => {
     const { authUser, threads } = getState();
     if (!authUser) {
-      alert('Silakan login terlebih dahulu untuk memberikan vote.');
+      toast('Silakan login terlebih dahulu untuk memberikan vote.');
       return;
     }
     const targetThread = threads.find((thread) => thread.id === threadId);
