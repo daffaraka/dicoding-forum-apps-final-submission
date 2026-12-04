@@ -1,6 +1,6 @@
 import { hideLoading, showLoading } from '@dimasmds/react-redux-loading-bar';
-import toast from 'react-hot-toast';
 import api from '../../utils/api';
+import toast from 'react-hot-toast';
 
 
 const ActionType = {
@@ -23,7 +23,6 @@ function asyncRegisterUser({ name, email, password }) {
     dispatch(showLoading());
     try {
       await api.registerUser({ name, email, password });
-      toast.success('Akun berhasil didaftarkan. Silakan masuk.');
     } catch (error) {
       toast.error(error.message);
       throw error;

@@ -1,6 +1,6 @@
+import api from '../../utils/api';
 import { hideLoading, showLoading } from '@dimasmds/react-redux-loading-bar';
 import toast from 'react-hot-toast';
-import api from '../../utils/api';
 
 const ActionType = {
   RECEIVE_THREADS: 'RECEIVE_THREADS',
@@ -70,9 +70,8 @@ function asyncAddThread({ title, body, category = '' }) {
     dispatch(showLoading());
 
     try {
-      const thread = await api.createThread({ title, body, category });
+      const thread = api.createThread({ title, body, category });
       dispatch(addThreadActionCreator(thread));
-      toast.success('Thread berhasil diterbitkan.');
     } catch (error) {
       toast.error(error.message);
       throw error;
@@ -86,7 +85,7 @@ function asyncToggleUpVoteThread(threadId) {
   return async (dispatch, getState) => {
     const { authUser, threads } = getState();
     if (!authUser) {
-      toast.error('Silakan login terlebih dahulu untuk memberikan vote.');
+      alert('Silakan login terlebih dahulu untuk memberikan vote.');
       return;
     }
 
@@ -133,7 +132,7 @@ function asyncToggleDownVoteThread(threadId) {
   return async (dispatch, getState) => {
     const { authUser, threads } = getState();
     if (!authUser) {
-      toast.error('Silakan login terlebih dahulu untuk memberikan vote.');
+      alert('Silakan login terlebih dahulu untuk memberikan vote.');
       return;
     }
     const targetThread = threads.find((thread) => thread.id === threadId);
@@ -158,6 +157,7 @@ function asyncToggleDownVoteThread(threadId) {
         await api.downVoteThread(threadId);
       } catch (error) {
         toast.error(error.message);
+
         // 2. Rollback cerdas: kembalikan ke down-vote atau netral sesuai kondisi awal
         dispatch(
           isUpVoted

@@ -1,6 +1,6 @@
-import { hideLoading, showLoading } from '@dimasmds/react-redux-loading-bar';
-import toast from 'react-hot-toast';
 import api from '../../utils/api';
+import { hideLoading, showLoading } from '@dimasmds/react-redux-loading-bar';
+import toast from 'react-hot-toast'
 const ActionType = {
   RECEIVE_LEADERBOARDS: 'RECEIVE_LEADERBOARDS'
 };

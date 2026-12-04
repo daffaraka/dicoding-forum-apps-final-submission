@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Route, Routes } from 'react-router-dom';
-import { Toaster } from 'react-hot-toast';
 import LoadingBarWrapper from './components/layout/LoadingBarWrapper';
 import AppHeader from './components/layout/AppHeader';
 import MobileBottomNav from './components/layout/MobileBottomNav';
@@ -13,6 +12,7 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import { asyncPreloadProcess } from './states/isPreload/action';
 import { asyncUnsetAuthUser } from './states/authUser/action';
+import { Toaster } from 'react-hot-toast';
 
 function App() {
   const dispatch = useDispatch();
@@ -33,7 +33,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-[#f7f6f2] text-stone-900">
-      <Toaster position="top-right" />
+      <Toaster position='top-center' toastOptions={{ duration: 2500 }} />
       <LoadingBarWrapper />
       <AppHeader authUser={authUser} onSignOut={handleSignOut} />
 

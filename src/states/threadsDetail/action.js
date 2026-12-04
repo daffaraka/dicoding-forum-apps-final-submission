@@ -1,7 +1,6 @@
 import { showLoading, hideLoading } from '@dimasmds/react-redux-loading-bar';
-import toast from 'react-hot-toast';
 import api from '../../utils/api';
-
+import toast from 'react-hot-toast';
 
 const ActionType = {
   RECEIVE_THREAD_DETAIL: 'RECEIVE_THREAD_DETAIL',
@@ -120,7 +119,7 @@ function asyncToggleUpVoteThreadDetail() {
 
     // Cek kalau dah login apa belom
     if (!authUser) {
-      toast.error('Silakan login terlebih dahulu untuk memberikan vote.');
+      alert('Silahkan login terlebih dulu biar bisa vote');
       return;
     }
 
@@ -163,7 +162,7 @@ function asyncToggleDownVoteThreadDetail() {
 
     // Cek kalau dah login apa belom
     if (!authUser) {
-      toast.error('Silakan login terlebih dahulu untuk memberikan vote.');
+      alert('Silahkan login terlebih dulu biar bisa vote');
       return;
     }
 
@@ -204,8 +203,7 @@ function asyncToggleUpVoteComment(commentId) {
     const { authUser, threadDetail } = getState();
 
     if (!authUser) {
-      toast.error('Silakan login terlebih dahulu untuk memberikan vote.');
-      return;
+      alert('Login dulu woe'); return;
     }
 
     if (!threadDetail) return;
@@ -251,8 +249,7 @@ function asyncToggleDownVoteComment(commentId) {
     const { authUser, threadDetail } = getState();
 
     if (!authUser) {
-      toast.error('Silakan login terlebih dahulu untuk memberikan vote.');
-      return;
+      alert('Login dulu woe'); return;
     }
 
     if (!threadDetail) return;
