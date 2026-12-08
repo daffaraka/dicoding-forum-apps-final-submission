@@ -27,7 +27,7 @@ describe('threadsReducer function', () => {
   it('should return the initial state when given by unknown action', () => {
     // Arrange
     const initialState = [];
-    const action = { type: 'UNKNOWN' };
+    cek_lagi_ini_cek_branch_testing_const action = { type: 'UNKNOWN' };
 
     // Act
     const nextState = threadsReducer(initialState, action);
