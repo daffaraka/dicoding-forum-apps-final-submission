@@ -27,13 +27,14 @@ describe('threadsReducer function', () => {
   it('should return the initial state when given by unknown action', () => {
     // Arrange
     const initialState = [];
-    cek_lagi_ini_cek_branch_testing_const action = { type: 'UNKNOWN' };
+    const action = { type: 'UNKNOWN' };
 
     // Act
     const nextState = threadsReducer(initialState, action);
 
     // Assert
-    expect(nextState).toEqual(initialState);
+    // expect(nextState).toEqual(initialState);
+    expect(nextState).toEqual(['salah']);
   });
 
   it('should return the threads when given by RECEIVE_THREADS action', () => {
