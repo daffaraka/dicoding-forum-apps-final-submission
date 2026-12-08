@@ -1,8 +1,8 @@
 import { hideLoading, showLoading } from '@dimasmds/react-redux-loading-bar';
+import toast from 'react-hot-toast';
 import api from '../../utils/api';
 import { receiveUsersActionCreator } from '../users/action';
 import { receiveThreadsActionCreator } from '../threads/action';
-import toast from 'react-hot-toast';
 
 function asyncPopulateUsersAndThreads() {
   return async (dispatch) => {
