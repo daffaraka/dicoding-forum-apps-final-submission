@@ -26,7 +26,7 @@ const fakeThread = {
 describe('threadsReducer function', () => {
   it('should return the initial state when given by unknown action', () => {
     // Arrange
-    const initialState = [];
+    xxx__const initialState = [];
     const action = { type: 'UNKNOWN' };
 
     // Act
