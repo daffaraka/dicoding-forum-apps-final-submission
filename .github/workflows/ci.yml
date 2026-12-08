@@ -22,6 +22,4 @@ jobs:
       - name: Run E2E tests
         uses: cypress-io/github-action@v6
         with:
-          install: false
-          start: npm run dev -- --host
-          wait-on: http-get://localhost:5173
+          command: npm run e2e
