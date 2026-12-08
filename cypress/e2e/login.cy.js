@@ -17,13 +17,10 @@ describe('Login spec', () => {
   });
 
   it('should display validation errors when email and password are empty', () => {
-    // TODO 1: klik button[type="submit"] tanpa mengisi input
-    cy.get('button').click();
+    cy.get('button[type="submit"]').click();
 
-    // pastikan teks 'Email is required' dan 'Password is required' muncul (should('be.visible))
-    cy.get('#login-email').should('be.visible');
-    cy.get('#login-password').should('be.visible');
-
+    cy.contains('Email is required').should('be.visible');
+    cy.contains('Password is required').should('be.visible');
   });
 
   it('should display toast error when email and password are wrong', () => {
@@ -32,7 +29,7 @@ describe('Login spec', () => {
     cy.get('#login-password').type('password_salah');
 
     // klik button[type="submit"]
-    cy.get('button[type="submit"').click();
+    cy.get('button[type="submit"]').click();
     // pastikan pesan error API muncul (mis. cy.contains('email or password is wrong').should('be.visible'))
     cy.contains('email or password is wrong').should('be.visible');
     // dan URL tetap di /login (cy.url().should('include', '/login'))
