@@ -33,8 +33,7 @@ describe('threadsReducer function', () => {
     const nextState = threadsReducer(initialState, action);
 
     // Assert
-    // expect(nextState).toEqual(initialState);
-    expect(nextState).toEqual(['salah']);
+    expect(nextState).toEqual(initialState);
   });
 
   it('should return the threads when given by RECEIVE_THREADS action', () => {
