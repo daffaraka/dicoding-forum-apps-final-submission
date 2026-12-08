@@ -24,28 +24,66 @@ describe('Login spec', () => {
   });
 
   it('should display toast error when email and password are wrong', () => {
-    // TODO 2: ketik email 'salah@example.com' di #login-email dan 'passwordsalah' di #login-password
+    cy.intercept('POST', 'https://forum-api.dicoding.dev/v1/login', {
+      statusCode: 400,
+      body: {
+        status: 'fail',
+        message: 'email or password is wrong',
+      },
+    }).as('loginFailed');
+
     cy.get('#login-email').type('salah@email.com');
     cy.get('#login-password').type('password_salah');
-
-    // klik button[type="submit"]
     cy.get('button[type="submit"]').click();
-    // pastikan pesan error API muncul (mis. cy.contains('email or password is wrong').should('be.visible'))
+
+    cy.wait('@loginFailed');
     cy.contains('email or password is wrong').should('be.visible');
-    // dan URL tetap di /login (cy.url().should('include', '/login'))
     cy.url().should('include', '/login');
   });
 
   it('should display homepage when email and password are correct', () => {
-    // TODO 3: ketik email & password akun valid yang sudah terdaftar di Dicoding Forum API
+    cy.intercept('POST', 'https://forum-api.dicoding.dev/v1/login', {
+      statusCode: 200,
+      body: {
+        status: 'success',
+        message: 'ok',
+        data: { token: 'fake-access-token' },
+      },
+    }).as('loginSuccess');
+
+    cy.intercept('GET', 'https://forum-api.dicoding.dev/v1/users/me', {
+      statusCode: 200,
+      body: {
+        status: 'success',
+        message: 'ok',
+        data: {
+          user: {
+            id: 'user-1',
+            name: 'Daffa Raka',
+            email: 'daffaraka@gmail.com',
+            avatar: 'https://ui-avatars.com/api/?name=Daffa+Raka',
+          },
+        },
+      },
+    }).as('getOwnProfile');
+
+    cy.intercept('GET', 'https://forum-api.dicoding.dev/v1/users', {
+      statusCode: 200,
+      body: { status: 'success', message: 'ok', data: { users: [] } },
+    });
+
+    cy.intercept('GET', 'https://forum-api.dicoding.dev/v1/threads', {
+      statusCode: 200,
+      body: { status: 'success', message: 'ok', data: { threads: [] } },
+    });
+
     cy.get('#login-email').type('daffaraka@gmail.com');
     cy.get('#login-password').type('password');
-    // klik button[type="submit"]
-    // pastikan URL berpindah ke halaman utama (cy.url().should('eq', 'http://localhost:5173/'))
     cy.get('button[type="submit"]').click();
-    cy.url().should('eq', 'http://localhost:5173/');
-    // dan elemen halaman utama / tombol Keluar terlihat
-    cy.contains('Keluar').should('be.visible');
 
+    cy.wait('@loginSuccess');
+    cy.wait('@getOwnProfile');
+    cy.url().should('eq', 'http://localhost:5173/');
+    cy.contains('Keluar').should('be.visible');
   });
 });
